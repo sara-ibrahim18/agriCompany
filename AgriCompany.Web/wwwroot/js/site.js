@@ -127,7 +127,7 @@ function renderSuggestions(box, items, q) {
     var html = items.map(function (item) {
         var img = item.image || '/images/placeholders/category.jpg';
         var cat = item.category ? '<div class="s-cat">' + escapeHtml(item.category) + '</div>' : '';
-        return '<a class="suggestion-item" href="/Products/Details?slug=' + encodeURIComponent(item.slug) + '">' +
+        return '<a class="suggestion-item" href="/Products/Details/' + encodeURIComponent(item.slug) + '">' +
             '<img src="' + img + '" alt="" onerror="this.src=\'/images/placeholders/category.jpg\'" />' +
             '<div><div class="s-name">' + escapeHtml(item.name) + '</div>' + cat + '</div>' +
             '</a>';

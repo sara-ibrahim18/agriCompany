@@ -47,6 +47,21 @@ namespace AgriCompany.Web.Controllers
         //    ViewBag.RelatedProducts = await _productService.GetRelatedAsync(product.Id, product.CategoryId);
         //    return View(product);
         //}
+        // Old link form /Products/Details?slug=... (used before, and already shared/indexed in places):
+        // permanently redirect to the real URL so Google keeps one URL per product.
+        [HttpGet]
+        [Route("Products/Details")]
+        public IActionResult DetailsByQuery(string? slug)
+        {
+            if (string.IsNullOrWhiteSpace(slug))
+                return RedirectToActionPermanent(nameof(Index));
+
+            return RedirectToActionPermanent(nameof(Details), new { slug });
+        }
+
+        // The product page: /Products/Details/{slug} — the URL used in sitemap.xml and the canonical tag.
+        [HttpGet]
+        [Route("Products/Details/{slug}")]
         public async Task<IActionResult> Details(string slug)
         {
             if (string.IsNullOrWhiteSpace(slug))
