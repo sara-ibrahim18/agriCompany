@@ -41,6 +41,11 @@ builder.Services.ConfigureApplicationCookie(options =>
 // ---------- MVC ----------
 builder.Services.AddControllersWithViews();
 
+// Write Arabic text as-is in the HTML (titles, meta descriptions...) instead of &#x...; entities.
+// Characters that matter for safety (< > & " ') are still encoded.
+builder.Services.Configure<Microsoft.Extensions.WebEncoders.WebEncoderOptions>(options =>
+    options.TextEncoderSettings = new System.Text.Encodings.Web.TextEncoderSettings(System.Text.Unicode.UnicodeRanges.All));
+
 // ---------- Repository / Unit of Work ----------
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 

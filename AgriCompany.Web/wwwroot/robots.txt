@@ -3,4 +3,4 @@ Allow: /
 Disallow: /Admin/
 Disallow: /Areas/Admin/
 
-Sitemap: /sitemap.xml
+Sitemap: https://elbrakah.com/sitemap.xml

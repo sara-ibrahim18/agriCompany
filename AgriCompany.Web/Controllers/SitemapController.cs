@@ -44,11 +44,11 @@ namespace AgriCompany.Web.Controllers
 
             var categories = await _categoryService.GetActiveAsync();
             foreach (var cat in categories)
-                AddUrl($"/Products/ByCategory/{cat.Slug}", "weekly", "0.7");
+                AddUrl($"/Products/ByCategory/{Uri.EscapeDataString(cat.Slug)}", "weekly", "0.7");
 
             var products = await _productService.GetPublicProductsAsync(null, null, "newest", onlyAvailable: false, pageNumber: 1, pageSize: int.MaxValue);
             foreach (var product in products.Items)
-                AddUrl($"/Products/Details/{product.Slug}", "weekly", "0.8");
+                AddUrl($"/Products/Details/{Uri.EscapeDataString(product.Slug)}", "weekly", "0.8");
 
             sb.AppendLine("</urlset>");
             return Content(sb.ToString(), "application/xml", Encoding.UTF8);
